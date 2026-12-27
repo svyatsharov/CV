@@ -1,0 +1,45 @@
+{
+  "seed": 17,
+  "model": "facebook/detr-resnet-50",
+  "size": {
+    "shortest_edge": 384,
+    "longest_edge": 640
+  },
+  "updates_per_run": 150,
+  "batch_size": 4,
+  "optimizer": "AdamW",
+  "weight_decay": 0.0001,
+  "grad_clip": 0.1,
+  "warmup_updates": 10,
+  "lr_schedule": "warmup 10 + cosine до 0.1*lr",
+  "lr_grid": [
+    1e-05,
+    5e-05,
+    0.0002
+  ],
+  "eval_every": 25,
+  "augmentation": "горизонтальное отражение (фиксированный seed)",
+  "modes": {
+    "heads": [
+      "class_labels_classifier",
+      "bbox_predictor"
+    ],
+    "decoder": [
+      "class_labels_classifier",
+      "bbox_predictor",
+      "model.decoder",
+      "model.query_position_embeddings"
+    ]
+  },
+  "frozen": [
+    "model.backbone",
+    "model.input_projection",
+    "model.encoder"
+  ],
+  "loss_weights": {
+    "loss_ce": 1.0,
+    "loss_bbox": 5,
+    "loss_giou": 2,
+    "eos_coef": 0.1
+  }
+}
