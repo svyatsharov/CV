@@ -1,0 +1,12 @@
+{
+  "seed": 17,
+  "head_lr": 0.03,
+  "enc_lr": 1e-05,
+  "steps": 120,
+  "eval_every": 10,
+  "batch": 64,
+  "optimizer": "Adam",
+  "trainable_head": "classifier",
+  "trainable_tune": "classifier + last two encoder blocks + final layernorm",
+  "selection": "max val_acc, then min val_loss"
+}

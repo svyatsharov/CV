@@ -1,0 +1,16 @@
+{
+  "seed": 17,
+  "lr_grid": [
+    0.0003,
+    0.001,
+    0.003,
+    0.01,
+    0.03,
+    0.1
+  ],
+  "linear_steps": 200,
+  "eval_every": 10,
+  "batch": 64,
+  "optimizer": "Adam",
+  "selection": "max val_acc, then min val_loss"
+}
