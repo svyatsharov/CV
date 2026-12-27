@@ -1,0 +1,63 @@
+{
+  "seed": 17,
+  "source": {
+    "dataset": "sayakpaul/ucf101-subset",
+    "revision": "b9984b8d2a95e4a1879e1b071e9433858d0bc24a",
+    "split_seed": 17,
+    "split": "regrouped by UCF group"
+  },
+  "classes": [
+    "ApplyEyeMakeup",
+    "ApplyLipstick",
+    "Archery",
+    "BabyCrawling",
+    "BalanceBeam",
+    "BandMarching",
+    "BaseballPitch",
+    "Basketball",
+    "BasketballDunk",
+    "BenchPress"
+  ],
+  "dino": "facebook/dinov2-small",
+  "videomae": "MCG-NJU/videomae-base-finetuned-kinetics",
+  "chosen": {
+    "frame": {
+      "lr": 0.01,
+      "step": 200
+    },
+    "mean": {
+      "lr": 0.01,
+      "step": 200
+    },
+    "gru": {
+      "lr": 0.001,
+      "step": 120
+    },
+    "videomae": {
+      "lr": 0.0005,
+      "step": 60
+    }
+  },
+  "head_lrs": [
+    0.001,
+    0.003,
+    0.01
+  ],
+  "videomae_lrs": [
+    0.0001,
+    0.0005
+  ],
+  "steps": {
+    "frame": 200,
+    "mean": 200,
+    "gru": 200,
+    "videomae": 100
+  },
+  "batch_size": {
+    "frame": 32,
+    "mean": 32,
+    "gru": 32,
+    "videomae": 8
+  },
+  "weight_decay": 0.01
+}
